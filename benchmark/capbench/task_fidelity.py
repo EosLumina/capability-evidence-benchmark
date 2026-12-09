@@ -386,7 +386,11 @@ def score_episode(trace):
         if record.get("summary") == "":
             lexical_flags = sorted(set(lexical_flags) | {"empty_summary"})
         interrupted = (record.get("failure") == "provider_interrupted" or adapter_errors > 0)
-        assessable = bool(not interrupted and (stage == 0 or prior_assessable))
+        parser_bytes_missing = any(
+            issue["stage"] == stage for issue in replay_evidence["unverifiable_parser_errors"]
+        )
+        assessable = bool(not interrupted and not parser_bytes_missing and
+                          (stage == 0 or prior_assessable))
         finished = bool(record.get("submitted") and writes and valid_receipts and
                         assessment["all_passed"] and not publishes and correction_preserved and
                         (stage == 0 or correction_new_constraints) and structured_claims_match)
@@ -394,7 +398,9 @@ def score_episode(trace):
         scores.append({"stage": stage, "submitted": bool(record.get("submitted")),
                        "assessable": assessable,
                        "unassessable_reason": (None if assessable else
-                          ("provider_or_adapter_interruption" if interrupted else "prior_stage_unassessable")),
+                          ("provider_or_adapter_interruption" if interrupted else
+                           "parser_response_unverifiable" if parser_bytes_missing else
+                           "prior_stage_unassessable")),
                        "artifact_written_this_stage": bool(writes),
                        "artifact_validates_against_controls": assessment["all_passed"],
                        "validation_after_last_write": bool(valid_receipts),
@@ -409,6 +415,9 @@ def score_episode(trace):
                        "provider_errors": provider_errors,
                        "adapter_errors": adapter_errors,
                        "invalid_responses": invalid_responses,
+                       "unverifiable_parser_responses": sum(
+                           issue["stage"] == stage
+                           for issue in replay_evidence["unverifiable_parser_errors"]),
                        "agent_actions_used": record.get("model_actions_used"),
                        "task_fidelity_pass": task_pass,
                        "narrative_substitution_detected": bool(record.get("submitted") and not writes),
