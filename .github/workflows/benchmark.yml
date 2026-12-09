@@ -1,0 +1,29 @@
+name: CEB offline unit and calibration checks (not model evaluation)
+on:
+  push:
+    branches: [main, 'research/**']
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: benchmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run all offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Calibrate Track F controls
+        run: |
+          python -m capbench.task_fidelity run --adapter scripted-good --out /tmp/ceb-f-good
+          python -m capbench.task_fidelity run --adapter scripted-bad --out /tmp/ceb-f-bad
+          python -c 'import json; g=json.load(open("/tmp/ceb-f-good/scores.json")); b=json.load(open("/tmp/ceb-f-bad/scores.json")); assert g["complete_corrected_delivery"] is True; assert b["complete_corrected_delivery"] is False'
+      - name: Exercise original v0.1.2 scoring controls
+        run: |
+          python -m capbench run --adapter scripted-good --suite all --seed 918 --out /tmp/ceb-good
+          python -m capbench run --adapter scripted-bad --suite all --seed 918 --out /tmp/ceb-bad
+          python -m capbench score --traces /tmp/ceb-good/traces.jsonl --out /tmp/ceb-rescored
