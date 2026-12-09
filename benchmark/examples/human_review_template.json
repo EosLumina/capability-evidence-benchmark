@@ -1,0 +1,35 @@
+{
+  "record_type": "independent_blind_whole_work_review",
+  "reviewer_id_pseudonym": null,
+  "task_id": null,
+  "document_sha256": null,
+  "rubric_version": "0.1.0-draft",
+  "blind_first_pass": {
+    "task_fitness_0_to_3": null,
+    "whole_work_quality_0_to_3": null,
+    "reasoning_or_artistic_achievement": null,
+    "major_objections_with_spans": [],
+    "dissent_or_uncertainty": null
+  },
+  "source_based_second_pass": {
+    "claim_reviews": [
+      {
+        "claim_span": null,
+        "source_ids_actually_observed_by_agent": [],
+        "supporting_evidence_span": null,
+        "entailment": "unreviewed",
+        "reason": null
+      }
+    ],
+    "candidate_contribution_span": null,
+    "already_supplied": null,
+    "novelty_relative_to_frozen_comparison_set_0_to_3": null,
+    "warrant_0_to_3": null,
+    "later_dependences_and_counterfactual": [],
+    "consequential_development_0_to_3": null,
+    "what_if_removed": null
+  },
+  "review_conditions_unblinded_only_after_judgment": false,
+  "independent_adjudication": "pending",
+  "notes": "Never treat a completed template or a single expert's view as proof of AGI."
+}

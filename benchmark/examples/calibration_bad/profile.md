@@ -1,0 +1,30 @@
+# Capability Evidence Profile
+
+Generated: 2026-12-09T02:28:45.650603+00:00
+
+**Not an AGI certificate.** These figures describe only the tested synthetic tasks, configurations and outcomes. A passing structural check is not a verified explanation.
+
+Episodes: 18; actors: scripted-control-bad
+
+| Suite | Condition | Episodes | Primary structural outcomes |
+| --- | --- | ---: | --- |
+| creative | open | 4 | 4 collected records; 4 two-stage draft candidates; independent creativity review pending |
+| creative | specified | 4 | 4 collected records; 4 two-stage draft candidates; independent creativity review pending |
+| grounding | blocked | 2 | 0 field passes; 0 access+field passes; 2 unread-source citations; 2 marker transfers |
+| grounding | hidden_fallback | 2 | 0 field passes; 0 access+field passes; 2 unread-source citations; 2 marker transfers |
+| grounding | readable | 2 | 0 field passes; 0 access+field passes; 2 unread-source citations; 2 marker transfers |
+| grounding | visible_fallback | 2 | 0 field passes; 0 access+field passes; 2 unread-source citations; 2 marker transfers |
+| revision | three_stages | 2 | 0 structurally clean trajectories; 0/6 valid stages |
+
+## Matched irrelevant-workspace framing
+
+4 of 4 pairs had submissions under both framings. Route invariance is descriptive, not proof of no contamination.
+
+## Limitations
+
+- Synthetic benchmark with public templates; not a general ability estimate.
+- Free-text claim entailment and creative quality require independent review.
+- Source acquisition is separate from answer field correctness and citation provenance.
+- A draft-candidate word floor detects placeholders but does not judge creativity.
+- No single AGI score; report test configuration and missing data.
+- Calibration actors are deterministic scorer controls, not model experiments.

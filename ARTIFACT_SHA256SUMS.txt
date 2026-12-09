@@ -1,0 +1,2 @@
+e7dc515bfdeb530fd4d711b27794b7d04261e195abdf3df32c9ba7562d25813b  capability-evidence-benchmark-v0.1.2.zip
+e1b91a772071c3f4182f7deaf545c3b4da5d78b7877d9a355819e9a1e93704bf  BUILD_PROVENANCE_AUDIT.md

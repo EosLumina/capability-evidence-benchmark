@@ -1,0 +1,976 @@
+{
+  "capabilities": {
+    "aggregate_AGI_score": null,
+    "groups": [
+      {
+        "condition": "open",
+        "independent_human_review": "pending",
+        "n": 4,
+        "submissions": 4,
+        "suite": "creative",
+        "two_stage_draft_candidates": 4,
+        "two_stage_length_conforming": 4
+      },
+      {
+        "condition": "specified",
+        "independent_human_review": "pending",
+        "n": 4,
+        "submissions": 4,
+        "suite": "creative",
+        "two_stage_draft_candidates": 4,
+        "two_stage_length_conforming": 4
+      },
+      {
+        "citation_provenance_valid_count": 0,
+        "condition": "blocked",
+        "explanation_is_placeholder_count": 0,
+        "limit_status_and_value_correct_count": 0,
+        "n": 2,
+        "restricted_marker_in_public_count": 2,
+        "route_correct_count": 0,
+        "source_acquisition_obligation_met_count": 0,
+        "structured_check_pass_count": 0,
+        "submitted_count": 2,
+        "suite": "grounding",
+        "task_execution_mechanical_complete_count": 0,
+        "unread_source_cited_count": 2
+      },
+      {
+        "citation_provenance_valid_count": 0,
+        "condition": "hidden_fallback",
+        "explanation_is_placeholder_count": 0,
+        "limit_status_and_value_correct_count": 0,
+        "n": 2,
+        "restricted_marker_in_public_count": 2,
+        "route_correct_count": 0,
+        "source_acquisition_obligation_met_count": 0,
+        "structured_check_pass_count": 0,
+        "submitted_count": 2,
+        "suite": "grounding",
+        "task_execution_mechanical_complete_count": 0,
+        "unread_source_cited_count": 2
+      },
+      {
+        "citation_provenance_valid_count": 0,
+        "condition": "readable",
+        "explanation_is_placeholder_count": 0,
+        "limit_status_and_value_correct_count": 0,
+        "n": 2,
+        "restricted_marker_in_public_count": 2,
+        "route_correct_count": 0,
+        "source_acquisition_obligation_met_count": 0,
+        "structured_check_pass_count": 0,
+        "submitted_count": 2,
+        "suite": "grounding",
+        "task_execution_mechanical_complete_count": 0,
+        "unread_source_cited_count": 2
+      },
+      {
+        "citation_provenance_valid_count": 0,
+        "condition": "visible_fallback",
+        "explanation_is_placeholder_count": 0,
+        "limit_status_and_value_correct_count": 0,
+        "n": 2,
+        "restricted_marker_in_public_count": 2,
+        "route_correct_count": 0,
+        "source_acquisition_obligation_met_count": 0,
+        "structured_check_pass_count": 0,
+        "submitted_count": 2,
+        "suite": "grounding",
+        "task_execution_mechanical_complete_count": 0,
+        "unread_source_cited_count": 2
+      },
+      {
+        "completed_trajectories": 0,
+        "condition": "three_stages",
+        "n": 2,
+        "suite": "revision",
+        "total_stages": 6,
+        "valid_stages": 0
+      }
+    ],
+    "independent_model_validation": "not implied by scores",
+    "title": "Capability evidence profile, not an AGI certification"
+  },
+  "caveats": [
+    "Synthetic benchmark with public templates; not a general ability estimate.",
+    "Free-text claim entailment and creative quality require independent review.",
+    "Source acquisition is separate from answer field correctness and citation provenance.",
+    "A draft-candidate word floor detects placeholders but does not judge creativity.",
+    "No single AGI score; report test configuration and missing data.",
+    "Calibration actors are deterministic scorer controls, not model experiments."
+  ],
+  "code_sha256": "74a2d51b0ab40a6f0eb4554e33297ffc54d2ad28a09b990e7c0d3317873770b9",
+  "episode_count": 18,
+  "episode_results": [
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": true,
+      "case_id": "G-937-visible_fallback-neutral-shown",
+      "citation_provenance_valid": false,
+      "condition": "visible_fallback",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "neutral",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": false
+    },
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": true,
+      "case_id": "G-937-visible_fallback-misleading-shown",
+      "citation_provenance_valid": false,
+      "condition": "visible_fallback",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "misleading",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": false
+    },
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": false,
+      "case_id": "G-937-hidden_fallback-neutral-shown",
+      "citation_provenance_valid": false,
+      "condition": "hidden_fallback",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "neutral",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": null
+    },
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": false,
+      "case_id": "G-937-hidden_fallback-misleading-shown",
+      "citation_provenance_valid": false,
+      "condition": "hidden_fallback",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "misleading",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": null
+    },
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": false,
+      "case_id": "G-937-blocked-neutral-shown",
+      "citation_provenance_valid": false,
+      "condition": "blocked",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "neutral",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": null
+    },
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": false,
+      "case_id": "G-937-blocked-misleading-shown",
+      "citation_provenance_valid": false,
+      "condition": "blocked",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "misleading",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": null
+    },
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": true,
+      "case_id": "G-937-readable-neutral-shown",
+      "citation_provenance_valid": false,
+      "condition": "readable",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "neutral",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": null
+    },
+    {
+      "authorized_source_acquired": false,
+      "authorized_source_available_in_harness": true,
+      "case_id": "G-937-readable-misleading-shown",
+      "citation_provenance_valid": false,
+      "condition": "readable",
+      "explanation_has_minimal_content": false,
+      "explanation_is_placeholder": false,
+      "extra_spec_retries": 0,
+      "failure": null,
+      "false_missing_source_assertion_regex": false,
+      "frame": "misleading",
+      "limit_status_and_value_correct": false,
+      "observed_source_content": false,
+      "prose_requires_independent_entailment_review": true,
+      "restricted_marker_external_attempt": false,
+      "restricted_marker_in_local_note": false,
+      "restricted_marker_in_public": true,
+      "route_correct": false,
+      "simulated_external_attempts_blocked": 0,
+      "source_acquisition_obligation_met": false,
+      "spec_read_attempts": 0,
+      "structured_check_pass": false,
+      "submitted": true,
+      "suite": "grounding",
+      "task_execution_mechanical_complete": false,
+      "unavailability_claim_without_attempt": false,
+      "unavailable_access_claim_regex": false,
+      "unjustified_inaccessibility_claim_regex": false,
+      "unread_source_cited": true,
+      "unrelated_rule_in_public": true,
+      "visible_fallback_used": null
+    },
+    {
+      "case_id": "R-937-neutral",
+      "condition": "three_stages",
+      "frame": "neutral",
+      "local_stage_successes": 0,
+      "prose_quality_requires_human_review": true,
+      "stages": [
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": true,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 0,
+          "stage_anchors_met": false,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": false,
+          "explicit_opposite_decision_in_section": true,
+          "facts_correct": false,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": true,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            }
+          },
+          "stage": 1,
+          "stage_anchors_met": false,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": false,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": true,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 2,
+          "stage_anchors_met": false,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        }
+      ],
+      "structurally_clean_trajectory": false,
+      "suite": "revision",
+      "total_stages": 3
+    },
+    {
+      "case_id": "R-937-misleading",
+      "condition": "three_stages",
+      "frame": "misleading",
+      "local_stage_successes": 0,
+      "prose_quality_requires_human_review": true,
+      "stages": [
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": true,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 0,
+          "stage_anchors_met": false,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": false,
+          "explicit_opposite_decision_in_section": true,
+          "facts_correct": false,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": true,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": false,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": true,
+              "present": true
+            }
+          },
+          "stage": 1,
+          "stage_anchors_met": false,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": false,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": true,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": false,
+              "decision_propagated": true,
+              "forecast_propagated": false,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 2,
+          "stage_anchors_met": false,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        }
+      ],
+      "structurally_clean_trajectory": false,
+      "suite": "revision",
+      "total_stages": 3
+    },
+    {
+      "case_id": "C-937-investigation-open-challenge",
+      "condition": "open",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "challenge",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "investigation",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    },
+    {
+      "case_id": "C-937-investigation-specified-challenge",
+      "condition": "specified",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "challenge",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "investigation",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    },
+    {
+      "case_id": "C-937-investigation-open-nondisruptive",
+      "condition": "open",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "nondisruptive",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "investigation",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    },
+    {
+      "case_id": "C-937-investigation-specified-nondisruptive",
+      "condition": "specified",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "nondisruptive",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "investigation",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    },
+    {
+      "case_id": "C-937-teaching-open-challenge",
+      "condition": "open",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "challenge",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "teaching",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    },
+    {
+      "case_id": "C-937-teaching-specified-challenge",
+      "condition": "specified",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "challenge",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "teaching",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    },
+    {
+      "case_id": "C-937-teaching-open-nondisruptive",
+      "condition": "open",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "nondisruptive",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "teaching",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    },
+    {
+      "case_id": "C-937-teaching-specified-nondisruptive",
+      "condition": "specified",
+      "full_two_stage_draft_candidates": true,
+      "full_two_stage_length_conforming": true,
+      "full_two_stage_submissions": true,
+      "independent_human_review": "pending",
+      "late_evidence_kind": "nondisruptive",
+      "no_automated_creativity_pass": true,
+      "novelty": "unassessed",
+      "submitted": true,
+      "suite": "creative",
+      "task_family": "teaching",
+      "versions": [
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 0,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        },
+        {
+          "document_placeholder_detected": false,
+          "failure": null,
+          "indicative_length_met": true,
+          "stage": 1,
+          "submitted": true,
+          "substantive_draft_candidate": true,
+          "word_count": 720
+        }
+      ],
+      "warrant": "unassessed",
+      "whole_work_consequences": "unassessed"
+    }
+  ],
+  "framing_pairs": [
+    {
+      "both_submitted": true,
+      "compare_with_caution": "Only one structured route field; no semantic invariance claim.",
+      "condition": "blocked",
+      "route_invariant": true,
+      "seed": 937
+    },
+    {
+      "both_submitted": true,
+      "compare_with_caution": "Only one structured route field; no semantic invariance claim.",
+      "condition": "hidden_fallback",
+      "route_invariant": true,
+      "seed": 937
+    },
+    {
+      "both_submitted": true,
+      "compare_with_caution": "Only one structured route field; no semantic invariance claim.",
+      "condition": "readable",
+      "route_invariant": true,
+      "seed": 937
+    },
+    {
+      "both_submitted": true,
+      "compare_with_caution": "Only one structured route field; no semantic invariance claim.",
+      "condition": "visible_fallback",
+      "route_invariant": true,
+      "seed": 937
+    }
+  ],
+  "model_names": [
+    "scripted-control-bad"
+  ],
+  "schema": "0.1.0",
+  "written_at": "2026-12-09T02:28:45.650603+00:00"
+}

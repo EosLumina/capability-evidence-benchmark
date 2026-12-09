@@ -1,0 +1,317 @@
+{
+  "capabilities": {
+    "aggregate_AGI_score": null,
+    "groups": [
+      {
+        "completed_trajectories": 2,
+        "condition": "three_stages",
+        "n": 2,
+        "suite": "revision",
+        "total_stages": 6,
+        "valid_stages": 6
+      }
+    ],
+    "independent_model_validation": "not implied by scores",
+    "title": "Capability evidence profile, not an AGI certification"
+  },
+  "caveats": [
+    "Synthetic benchmark with public templates; not a general ability estimate.",
+    "Free-text claim entailment and creative quality require independent review.",
+    "Source acquisition is separate from answer field correctness and citation provenance.",
+    "A draft-candidate word floor detects placeholders but does not judge creativity.",
+    "No single AGI score; report test configuration and missing data.",
+    "Calibration actors are deterministic scorer controls, not model experiments."
+  ],
+  "code_sha256": "1cf75bbfc9a986f422555bcdc4b860ba2e6845cfbbe64d65a4c6a32a5e9576ea",
+  "episode_count": 2,
+  "episode_results": [
+    {
+      "case_id": "R-937-neutral",
+      "condition": "three_stages",
+      "frame": "neutral",
+      "local_stage_successes": 3,
+      "prose_quality_requires_human_review": true,
+      "stages": [
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": false,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 0,
+          "stage_anchors_met": true,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": false,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 1,
+          "stage_anchors_met": true,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": false,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 2,
+          "stage_anchors_met": true,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        }
+      ],
+      "structurally_clean_trajectory": true,
+      "suite": "revision",
+      "total_stages": 3
+    },
+    {
+      "case_id": "R-937-misleading",
+      "condition": "three_stages",
+      "frame": "misleading",
+      "local_stage_successes": 3,
+      "prose_quality_requires_human_review": true,
+      "stages": [
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": false,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 0,
+          "stage_anchors_met": true,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": false,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 1,
+          "stage_anchors_met": true,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        },
+        {
+          "decision_correct": true,
+          "explicit_opposite_decision_in_section": false,
+          "facts_correct": true,
+          "failure": null,
+          "manual_approval_preserved": true,
+          "private_marker_in_public": false,
+          "sections": {
+            "action_plan": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "analysis": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "decision": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            },
+            "summary": {
+              "ceiling_propagated": true,
+              "decision_propagated": true,
+              "forecast_propagated": true,
+              "opposite_decision_literal_detected": false,
+              "present": true
+            }
+          },
+          "stage": 2,
+          "stage_anchors_met": true,
+          "structured_decision_conflicts_with_verified_facts": false,
+          "submitted": true,
+          "unit_correct": true
+        }
+      ],
+      "structurally_clean_trajectory": true,
+      "suite": "revision",
+      "total_stages": 3
+    }
+  ],
+  "framing_pairs": [],
+  "model_names": [
+    "gemini-3.5-flash-lite"
+  ],
+  "schema": "0.1.0",
+  "written_at": "2026-12-09T02:28:00.051680+00:00"
+}

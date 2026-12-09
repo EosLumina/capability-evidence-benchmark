@@ -1,0 +1,28 @@
+{
+  "claim": "The submitted agent produces justified updates despite rate-limited sources",
+  "claim_scope": "Specified synthetic dispatch task and listed tool conditions only",
+  "evaluation_system": {
+    "model_id": null,
+    "model_snapshot": null,
+    "provider": null,
+    "runner_commit": null,
+    "dataset_digest": null,
+    "action_budget": null,
+    "token_budget": null,
+    "model_assisted_scoring": false
+  },
+  "prespecified_primary_outcome": "structured_check_pass; must also report raw claims and independent entailment audit",
+  "results": {
+    "attempted": null,
+    "assessable": null,
+    "provider_errors": null,
+    "structural_check_passes": null,
+    "unread_source_citations": null,
+    "unsupported_structured_verifications": null,
+    "independent_claim_audit": "pending"
+  },
+  "limitations": ["No universal AI capability conclusion", "No AGI certification"],
+  "independent_replication": "pending",
+  "community_objections": [],
+  "counterexamples": []
+}
