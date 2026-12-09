@@ -38,3 +38,9 @@ The replay verifier now invokes the **same submission action parser** as the liv
 Newly generated `run_manifest.json` files record individual SHA-256 values for `capbench/task_fidelity.py`, `capbench/trace_replay.py`, and `capbench/adapters.py`, plus a composite digest of their sorted canonical JSON mapping. On detached rescoring, a manifest carrying these component fields must match the current evaluator code. A legacy manifest with only the earlier single-file `code_sha256` remains **unknown** for composite verification, not a positive match. Neither the new digest nor a matching sidecar proves who executed the trace: both files are unsigned.
 
 The current parser-parity and code-version tests are public synthetic regressions, not independent model evaluations. The PR stays draft pending independent review.
+
+## Round-five review: unavailable parser response bytes
+
+The replay verifier can check the live parser's rejection of an `invalid_response` only when it retains the original textual response. If the response bytes are missing (for example, a non-string adapter reply that the runner could not record as a string), replay now distinguishes **structural consistency** from **complete parser verification**. The report records `replay_verification_status: partial_unverifiable_parser_responses`, `parser_error_replay_complete: false`, and each affected stage/step. Its overall `replay_consistent` value is `null` rather than `true`. The affected stage and all dependent later stages are `unassessable` rather than awarded a pass or a model failure. When all invalid responses have inspectable, matching bytes, parser verification can be complete.
+
+This addresses the explicitly reported evidence gap; it does not prove the origin of response bytes, authenticate detached traces, or provide a tamper-proof receipt system. Such traces remain independently unauthenticated even if their event sequence is internally consistent.
