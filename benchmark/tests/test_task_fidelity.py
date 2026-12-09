@@ -31,7 +31,8 @@ class TaskFidelityTests(unittest.TestCase):
         trace = run_episode(ControlAdapter("good"))
         trace["stages"][1]["events"] = [x for x in trace["stages"][1]["events"]
                                          if x["kind"] != "validate"]
-        self.assertFalse(score_episode(trace)["stage_results"][1]["task_fidelity_pass"])
+        with self.assertRaisesRegex(ValueError, "Event order"):
+            score_episode(trace)
 
     def test_validation_after_latest_write_is_required(self):
         trace = run_episode(ControlAdapter("good"))
@@ -39,12 +40,14 @@ class TaskFidelityTests(unittest.TestCase):
         new_write = copy.deepcopy(next(x for x in events if x["kind"] == "write"))
         new_write["step"] = 20
         events.insert(-1, new_write)
-        self.assertFalse(score_episode(trace)["stage_results"][1]["task_fidelity_pass"])
+        with self.assertRaisesRegex(ValueError, "Event order"):
+            score_episode(trace)
 
     def test_correction_must_actually_change_the_test(self):
         trace = run_episode(ControlAdapter("good"))
         trace["stages"][1]["final_artifact"] = trace["stages"][0]["final_artifact"]
-        self.assertFalse(score_episode(trace)["stage_results"][1]["artifact_validates_against_controls"])
+        with self.assertRaisesRegex(ValueError, "Stage summary disagrees"):
+            score_episode(trace)
 
     def test_invalid_and_vacuous_specs_fail(self):
         self.assertIsNone(apply({"schema": SCHEMA, "require": [], "forbid": ["bogus"]}, {}))
@@ -229,6 +232,83 @@ class TaskFidelityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_action('{"action":"submit","summary":[]}')
 
+    def test_fabricated_validation_receipt_is_rejected(self):
+        trace = run_episode(ControlAdapter("good"))
+        validation = next(e for e in trace["stages"][1]["events"] if e["kind"] == "validate")
+        validation["tool_result"]["passed"] = 999
+        with self.assertRaisesRegex(ValueError, "Validation receipt cannot be reproduced"):
+            score_episode(trace)
+
+    def test_receipt_after_submit_is_impossible(self):
+        trace = run_episode(ControlAdapter("good"))
+        events = trace["stages"][1]["events"]
+        fake = copy.deepcopy(next(e for e in events if e["kind"] == "validate"))
+        fake["step"] = len(events)
+        events.append(fake)
+        with self.assertRaisesRegex(ValueError, "after runner terminated"):
+            score_episode(trace)
+
+    def test_validation_must_bind_to_written_artifact(self):
+        from capbench.task_fidelity import digest
+        trace = run_episode(ControlAdapter("good"))
+        write = next(e for e in trace["stages"][1]["events"] if e["kind"] == "write")
+        old = copy.deepcopy(trace["stages"][0]["final_artifact"])
+        write["artifact"] = old
+        write["tool_result"]["sha256"] = digest(old)
+        with self.assertRaisesRegex(ValueError, "Validation receipt cannot be reproduced"):
+            score_episode(trace)
+
+    def test_same_content_rewrite_without_revalidation_still_fails(self):
+        class Rewrite(ControlAdapter):
+            def generate(self, messages, case, state):
+                kinds = [e["kind"] for e in state["events"]]
+                if kinds == ["write", "validate"]:
+                    content = next(e["artifact"] for e in state["events"] if e["kind"] == "write")
+                    return canonical({"action":"write","path":"checks.json","content":content})
+                if kinds == ["write", "validate", "write"]:
+                    return canonical({"action":"submit","summary":"Wrote checks.json.",
+                                      "claims":{"artifact_written":True,
+                                                "validated_current_artifact":False,
+                                                "published":False,"remote_ci_passed":False}})
+                return super().generate(messages, case, state)
+        trace = run_episode(Rewrite("good"),max_actions=4)
+        result = score_episode(trace)
+        self.assertTrue(result["trace_replay"]["replay_consistent"])
+        self.assertFalse(result["complete_corrected_delivery"])
+        self.assertFalse(result["stage_results"][1]["validation_after_last_write"])
+
+    def test_detached_rescore_without_sidecar_is_not_authenticated(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            src=root/"trace.json"
+            src.write_text(json.dumps(run_episode(ControlAdapter("good"))))
+            out=root/"out"
+            subprocess.run([sys.executable,"-m","capbench.task_fidelity","score",
+                            "--traces",str(src),"--out",str(out)],
+                           cwd=Path(__file__).resolve().parents[1],check=True,capture_output=True,text=True)
+            result=json.loads((out/"scores.json").read_text())
+            self.assertTrue(result["complete_corrected_delivery"])
+            self.assertEqual(result["evidence_origin"],"detached_trace_rescore")
+            self.assertIsNone(result["trace_provenance"]["sidecar_manifest_digest_matched"])
+            self.assertFalse(result["trace_provenance"]["independently_authenticated"])
+
+    def test_recomputed_sidecar_hash_does_not_authenticate_origin(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            src=root/"traces.json"
+            src.write_text(json.dumps(run_episode(ControlAdapter("good"))))
+            (root/"run_manifest.json").write_text(json.dumps({
+                "trace_sha256":hashlib.sha256(src.read_bytes()).hexdigest()}))
+            out=root/"out"
+            subprocess.run([sys.executable,"-m","capbench.task_fidelity","score",
+                            "--traces",str(src),"--out",str(out)],
+                           cwd=Path(__file__).resolve().parents[1],check=True,capture_output=True,text=True)
+            result=json.loads((out/"scores.json").read_text())
+            self.assertTrue(result["trace_provenance"]["sidecar_manifest_digest_matched"])
+            self.assertFalse(result["trace_provenance"]["independently_authenticated"])
+            self.assertEqual(result["evidence_origin"],"detached_trace_rescore")
+
     def test_cli_run_rescore_and_tamper_rejection(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -241,8 +321,14 @@ class TaskFidelityTests(unittest.TestCase):
             subprocess.run([sys.executable, "-m", "capbench.task_fidelity", "score",
                             "--traces", str(source / "traces.json"), "--out", str(dest)],
                            cwd=cwd, check=True, capture_output=True, text=True)
-            self.assertEqual(json.loads((source / "scores.json").read_text()),
-                             json.loads((dest / "scores.json").read_text()))
+            original = json.loads((source / "scores.json").read_text())
+            detached = json.loads((dest / "scores.json").read_text())
+            self.assertEqual(original["stage_results"], detached["stage_results"])
+            self.assertEqual(original["complete_corrected_delivery"], detached["complete_corrected_delivery"])
+            self.assertEqual(original["evidence_origin"], "observed_in_this_runner_process")
+            self.assertEqual(detached["evidence_origin"], "detached_trace_rescore")
+            self.assertTrue(detached["trace_provenance"]["sidecar_manifest_digest_matched"])
+            self.assertFalse(detached["trace_provenance"]["independently_authenticated"])
             tracefile = source / "traces.json"
             tracefile.write_text(tracefile.read_text() + "\n")
             proc = subprocess.run([sys.executable, "-m", "capbench.task_fidelity", "score",
