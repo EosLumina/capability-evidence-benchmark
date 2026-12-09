@@ -334,9 +334,8 @@ def run_episode(adapter, max_actions=5, seed=937, max_provider_retries=2):
 
 
 def score_episode(trace):
-    if (not isinstance(trace, dict) or trace.get("schema") != "ceb-task-fidelity-trace-v1"
-            or len(trace.get("stages", [])) != 2):
-        raise ValueError("Unsupported task-fidelity trace")
+    from .trace_replay import verify_event_stream
+    replay_evidence = verify_event_stream(trace, check=check, digest=digest)
     scores = []
     prior_spec = None
     prior_assessable = True
@@ -422,6 +421,8 @@ def score_episode(trace):
     return {"suite": "task_fidelity", "stage_results": scores,
             "complete_corrected_delivery": result,
             "assessable_stages": sum(x["assessable"] for x in scores),
+            "trace_replay": replay_evidence,
+            "evidence_origin": "detached_unverified_by_default",
             "no_AGI_inference": True}
 
 
@@ -446,6 +447,7 @@ def run_cli(argv=None):
     args = ap.parse_args(argv)
     output = Path(args.out)
     output.mkdir(parents=True, exist_ok=True)
+    manifest_match = None
     if args.mode == "run":
         if any(output.iterdir()):
             raise ValueError("Refusing to overwrite existing result directory")
@@ -478,8 +480,17 @@ def run_cli(argv=None):
             manifest = json.loads(original.read_text())
             if sha256(trace_path.read_bytes()).hexdigest() != manifest["trace_sha256"]:
                 raise ValueError("Trace was changed after recording")
+            manifest_match = True
         trace = json.loads(trace_path.read_text())
     report = score_episode(trace)
+    report["evidence_origin"] = ("observed_in_this_runner_process" if args.mode == "run"
+                                 else "detached_trace_rescore")
+    report["trace_provenance"] = {
+        "origin": report["evidence_origin"],
+        "sidecar_manifest_digest_matched": manifest_match if args.mode == "score" else True,
+        "independently_authenticated": False,
+        "scope": "event-replay consistency, not proof of historic origin; sidecar is unsigned",
+    }
     (output / "scores.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 
