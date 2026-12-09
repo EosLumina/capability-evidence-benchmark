@@ -20,6 +20,8 @@ def verify_event_stream(trace, *, check, digest, parse_action):
 
     current_artifact = None
     total_events = 0
+    verified_parser_errors = 0
+    unverifiable_parser_errors = []
     previous_budget = None
     for stage_number, stage in enumerate(stages):
         if not isinstance(stage, dict) or type(stage.get("stage")) is not int or stage["stage"] != stage_number:
@@ -66,7 +68,17 @@ def verify_event_stream(trace, *, check, digest, parse_action):
                 if not isinstance(event.get("error_type"), str):
                     raise ValueError("Invalid response missing parse error type")
                 raw = event.get("raw_response")
-                if raw is not None:
+                if raw is None:
+                    # Live runner can emit this record if the adapter returned
+                    # a non-text value. A digest without the response bytes is
+                    # not enough to replay the parser, and must not count as
+                    # verification of a rejected model response.
+                    unverifiable_parser_errors.append({
+                        "stage": stage_number,
+                        "step": step,
+                        "reason": "original_response_bytes_unavailable",
+                    })
+                else:
                     if not isinstance(raw, str) or event.get("raw_response_sha256") != sha256(raw.encode()).hexdigest():
                         raise ValueError("Invalid response bytes do not match receipt")
                     try:
@@ -76,6 +88,7 @@ def verify_event_stream(trace, *, check, digest, parse_action):
                             raise ValueError("Invalid-response error type differs from live parser") from exc
                     else:
                         raise ValueError("Invalid-response event contains action accepted by live parser")
+                    verified_parser_errors += 1
                 continue
             if kind == "write":
                 response = event.get("tool_result")
@@ -123,5 +136,15 @@ def verify_event_stream(trace, *, check, digest, parse_action):
         current_artifact = deepcopy(artifact)
         total_events += len(events)
 
-    return {"replay_consistent": True, "replayed_events": total_events,
-            "independently_authenticated": False}
+    complete = not unverifiable_parser_errors
+    return {
+        # Unknown is not the same as a valid or an invalid parser outcome.
+        "replay_consistent": True if complete else None,
+        "structural_replay_consistent": True,
+        "replay_verification_status": "complete" if complete else "partial_unverifiable_parser_responses",
+        "parser_error_replay_complete": complete,
+        "verified_parser_errors": verified_parser_errors,
+        "unverifiable_parser_errors": unverifiable_parser_errors,
+        "replayed_events": total_events,
+        "independently_authenticated": False,
+    }
