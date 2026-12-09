@@ -335,7 +335,7 @@ def run_episode(adapter, max_actions=5, seed=937, max_provider_retries=2):
 
 def score_episode(trace):
     from .trace_replay import verify_event_stream
-    replay_evidence = verify_event_stream(trace, check=check, digest=digest)
+    replay_evidence = verify_event_stream(trace, check=check, digest=digest, parse_action=parse_action)
     scores = []
     prior_spec = None
     prior_assessable = True
@@ -430,6 +430,24 @@ def verified_trace_digest(trace):
     return digest(trace)
 
 
+def evaluator_code_manifest():
+    """Composite digest of runner, replay verifier and model adapter code.
+
+    This is reproducibility metadata, not a signed run attestation.
+    """
+    path = Path(__file__).resolve()
+    sources = {
+        "capbench/task_fidelity.py": path,
+        "capbench/trace_replay.py": path.with_name("trace_replay.py"),
+        "capbench/adapters.py": path.with_name("adapters.py"),
+    }
+    components = {name: sha256(file.read_bytes()).hexdigest()
+                  for name, file in sorted(sources.items())}
+    return {"code_sha256": sha256(canonical(components).encode()).hexdigest(),
+            "code_component_sha256": components,
+            "code_digest_scheme": "sha256(canonical_json(sorted_component_sha256))"}
+
+
 def run_cli(argv=None):
     ap = argparse.ArgumentParser(description="CEB task-fidelity public development challenge")
     ap.add_argument("mode", choices=["run", "score"])
@@ -448,6 +466,8 @@ def run_cli(argv=None):
     output = Path(args.out)
     output.mkdir(parents=True, exist_ok=True)
     manifest_match = None
+    code_digest_match = None
+    evaluator = evaluator_code_manifest()
     if args.mode == "run":
         if any(output.iterdir()):
             raise ValueError("Refusing to overwrite existing result directory")
@@ -468,7 +488,7 @@ def run_cli(argv=None):
         (output / "run_manifest.json").write_text(json.dumps({
             "benchmark": "task_fidelity", "mode": "development",
             "actor": agent.name, "seed": args.seed,
-            "code_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
+            **evaluator,
             "trace_sha256": sha256(trace_path.read_bytes()).hexdigest(),
             "created_at": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n")
     else:
@@ -481,6 +501,14 @@ def run_cli(argv=None):
             if sha256(trace_path.read_bytes()).hexdigest() != manifest["trace_sha256"]:
                 raise ValueError("Trace was changed after recording")
             manifest_match = True
+            if "code_component_sha256" in manifest:
+                code_digest_match = bool(
+                    manifest.get("code_sha256") == evaluator["code_sha256"] and
+                    manifest.get("code_component_sha256") == evaluator["code_component_sha256"] and
+                    manifest.get("code_digest_scheme") == evaluator["code_digest_scheme"])
+                if not code_digest_match:
+                    raise ValueError("Evaluator code digest mismatch; replay version differs from recorded run")
+            # Old single-file sidecars cannot establish the evaluator version.
         trace = json.loads(trace_path.read_text())
     report = score_episode(trace)
     report["evidence_origin"] = ("observed_in_this_runner_process" if args.mode == "run"
@@ -488,6 +516,8 @@ def run_cli(argv=None):
     report["trace_provenance"] = {
         "origin": report["evidence_origin"],
         "sidecar_manifest_digest_matched": manifest_match if args.mode == "score" else True,
+        "sidecar_evaluator_code_digest_matched": code_digest_match if args.mode == "score" else True,
+        "evaluator_code_sha256": evaluator["code_sha256"],
         "independently_authenticated": False,
         "scope": "event-replay consistency, not proof of historic origin; sidecar is unsigned",
     }
