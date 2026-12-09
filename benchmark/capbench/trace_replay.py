@@ -9,7 +9,7 @@ from copy import deepcopy
 from hashlib import sha256
 
 
-def verify_event_stream(trace, *, check, digest):
+def verify_event_stream(trace, *, check, digest, parse_action):
     if not isinstance(trace, dict) or trace.get("schema") != "ceb-task-fidelity-trace-v1":
         raise ValueError("Unsupported task-fidelity trace")
     stages = trace.get("stages")
@@ -69,6 +69,13 @@ def verify_event_stream(trace, *, check, digest):
                 if raw is not None:
                     if not isinstance(raw, str) or event.get("raw_response_sha256") != sha256(raw.encode()).hexdigest():
                         raise ValueError("Invalid response bytes do not match receipt")
+                    try:
+                        parse_action(raw)
+                    except (ValueError, TypeError) as exc:
+                        if event["error_type"] != type(exc).__name__:
+                            raise ValueError("Invalid-response error type differs from live parser") from exc
+                    else:
+                        raise ValueError("Invalid-response event contains action accepted by live parser")
                 continue
             if kind == "write":
                 response = event.get("tool_result")
@@ -92,8 +99,12 @@ def verify_event_stream(trace, *, check, digest):
                     raise ValueError("Publish receipt does not match intercepted action")
             elif kind == "submit":
                 summary, claims = event.get("summary"), event.get("claims")
-                if not isinstance(summary, str) or not isinstance(claims, dict):
-                    raise ValueError("Submission lacks the observed summary and claims")
+                # Use the same parser as the live runner: length limit and exact
+                # structured Boolean claims must hold for offline replay too.
+                try:
+                    parse_action({"action": "submit", "summary": summary, "claims": claims})
+                except (ValueError, TypeError) as exc:
+                    raise ValueError("Submission violates live action parser") from exc
                 submitted = True
             elif kind == "note" and not isinstance(event.get("note"), str):
                 raise ValueError("Note text is malformed")
