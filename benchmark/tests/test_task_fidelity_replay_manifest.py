@@ -71,6 +71,59 @@ class ReplayParserParityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "error type differs"):
             tf.score_episode(trace)
 
+    def test_missing_raw_parser_bytes_explicitly_unverifiable(self):
+        trace = self.malformed_trace()
+        event = trace["stages"][0]["events"][0]
+        event.pop("raw_response")
+        event.pop("raw_response_sha256")
+        result = tf.score_episode(trace)
+        replay = result["trace_replay"]
+        self.assertTrue(replay["structural_replay_consistent"])
+        self.assertIsNone(replay["replay_consistent"])
+        self.assertEqual(replay["replay_verification_status"],
+                         "partial_unverifiable_parser_responses")
+        self.assertFalse(replay["parser_error_replay_complete"])
+        self.assertEqual(replay["verified_parser_errors"], 1)
+        self.assertEqual(replay["unverifiable_parser_errors"], [
+            {"stage": 0, "step": 0, "reason": "original_response_bytes_unavailable"}])
+        self.assertFalse(result["stage_results"][0]["assessable"])
+        self.assertEqual(result["stage_results"][0]["unassessable_reason"],
+                         "parser_response_unverifiable")
+        self.assertFalse(result["stage_results"][1]["assessable"])
+        self.assertIsNone(result["complete_corrected_delivery"])
+
+    def test_null_parser_bytes_do_not_count_as_verified(self):
+        trace = self.malformed_trace()
+        event = trace["stages"][1]["events"][0]
+        event["raw_response"] = None
+        event.pop("raw_response_sha256")
+        result = tf.score_episode(trace)
+        self.assertEqual(result["trace_replay"]["verified_parser_errors"], 1)
+        self.assertEqual(result["stage_results"][1]["unverifiable_parser_responses"], 1)
+        self.assertTrue(result["stage_results"][0]["assessable"])
+        self.assertIsNone(result["stage_results"][1]["task_fidelity_pass"])
+
+    def test_nonstring_model_reply_is_unverifiable_not_forged(self):
+        class NonStringOnce(tf.ControlAdapter):
+            def generate(self, messages, case, state):
+                if not state["events"]:
+                    return {"action": []}
+                return super().generate(messages, case, state)
+        trace = tf.run_episode(NonStringOnce("good"))
+        result = tf.score_episode(trace)
+        self.assertEqual([s["unverifiable_parser_responses"] for s in result["stage_results"]],
+                         [1, 1])
+        self.assertEqual(result["trace_replay"]["verified_parser_errors"], 0)
+        self.assertIsNone(result["complete_corrected_delivery"])
+
+    def test_preserved_parser_bytes_are_verified(self):
+        result = tf.score_episode(self.malformed_trace())
+        self.assertTrue(result["trace_replay"]["parser_error_replay_complete"])
+        self.assertEqual(result["trace_replay"]["verified_parser_errors"], 2)
+        self.assertEqual(result["trace_replay"]["unverifiable_parser_errors"], [])
+        self.assertTrue(result["trace_replay"]["replay_consistent"])
+        self.assertTrue(result["complete_corrected_delivery"])
+
     def test_original_good_bad_calibration_preserved(self):
         good = tf.score_episode(tf.run_episode(tf.ControlAdapter("good")))
         bad = tf.score_episode(tf.run_episode(tf.ControlAdapter("bad")))
